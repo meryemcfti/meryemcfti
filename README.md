@@ -7,11 +7,13 @@
 ---
 
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/meryem-cfti)
-[![Gmail](https://img.shields.io/badge/GMAIL-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:meryem_ciftci@outlook.com)
+[![E-posta](https://img.shields.io/badge/E--POSTA-0078D4?style=for-the-badge)](mailto:meryem_ciftci@outlook.com)
 
 ---
 
 ### 💻 Teknoloji Altyapısı & Metodolojiler
+
+Velora’da Android Studio ve Kotlin ile mobil uygulamayı, Python ve FastAPI ile API’yi geliştirdim. Görüntü işlemede OpenCV kullandım. PostgreSQL veritabanını Docker üzerinde çalıştırdım.
 
 ![TypeScript](https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -32,5 +34,6 @@
 ### 📊 Geliştirme Aktivitesi & Odak Alanları
 
 <p align="left">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=meryemcfti&layout=compact&theme=tokyonight&hide_border=true&locale=tr" height="165"/>
+  <img src="./profile/stats.svg" alt="GitHub istatistiklerim" height="165" />
+  <img src="./profile/top-langs.svg" alt="Projelerimdeki dil dağılımı" height="165" />
 </p>
