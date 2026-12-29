@@ -1,0 +1,44 @@
+      - name: Dil dağılımı
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=meryemcfti&layout=compact&langs_count=6&theme=tokyonight&hide_border=true&locale=tr
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Kartları doğrula ve ilk kurulumda profili güncelle
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re
+
+          for name in ('stats', 'top-langs'):
+              svg = ET.parse(f'profile/{name}.svg').getroot()
+              if svg.tag.split('}')[-1] != 'svg' or re.search('something went wrong|rate limit|could not fetch|maximum retries|error fetching', ' '.join(svg.itertext()), re.I):
+                  raise ValueError(name)
+
+          if not Path('profile/.kuruldu').exists():
+              file = Path('README.md')
+              text = file.read_text()
+              pattern = r'<img\s+src="https://github-readme-stats\.vercel\.app/api/top-langs/\?username=meryemcfti&[^"]*"[^>]*>'
+              cards = ('<img src="./profile/stats.svg" alt="GitHub istatistiklerim" height="165" />\n'
+                       '  <img src="./profile/top-langs.svg" alt="Projelerimdeki dil dağılımı" height="165" />')
+              if len(re.findall(pattern, text)) != 1:
+                  raise ValueError('Eski kart bulunamadı veya birden fazla eşleşme var. README korundu.')
+              text = re.sub(pattern, cards, text)
+              text = text.replace('[![Gmail](https://img.shields.io/badge/GMAIL-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:meryem_ciftci@outlook.com)', '[![E-posta](https://img.shields.io/badge/E--POSTA-0078D4?style=for-the-badge)](mailto:meryem_ciftci@outlook.com)')
+              heading = '### 💻 Teknoloji Altyapısı & Metodolojiler'
+              if heading in text and 'FastAPI' not in text:
+                  text = text.replace(heading, heading + '\n\nVelora’da Android Studio ve Kotlin ile mobil uygulamayı, Python ve FastAPI ile API’yi geliştirdim. Görüntü işlemede OpenCV kullandım. PostgreSQL veritabanını Docker üzerinde çalıştırdım.', 1)
+              file.write_text(text)
+              Path('profile/.kuruldu').touch()
+          PY
+      - name: Yalnızca değişiklik varsa kaydet
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md profile/.kuruldu profile/stats.svg profile/top-langs.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Profil kartlarını güncelle"
+            git push
+          fi
